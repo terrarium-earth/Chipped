@@ -97,7 +97,7 @@ public class ModBlocks {
     public static final ChippedPaletteRegistry<Block> RED_MUSHROOM_BLOCK = createRegistry(Blocks.RED_MUSHROOM_BLOCK, Palettes.RED_MUSHROOM_BLOCK);
     public static final ChippedPaletteRegistry<Block> BROWN_MUSHROOM = createRegistry(Blocks.BROWN_MUSHROOM, Palettes.MUSHROOM, b -> new MushroomBlock(TreeFeatures.HUGE_BROWN_MUSHROOM, b));
     public static final ChippedPaletteRegistry<Block> RED_MUSHROOM = createRegistry(Blocks.RED_MUSHROOM, Palettes.MUSHROOM, b -> new MushroomBlock(TreeFeatures.HUGE_RED_MUSHROOM, b));
-    public static final ChippedPaletteRegistry<Block> COBWEB = createRegistry(Blocks.COBWEB, Palettes.COBWEB, WebBlock::new);
+    public static final ChippedPaletteRegistry<Block> COBWEB = createRegistry(Blocks.COBWEB, Palettes.COBWEB, b -> new WebBlock(createProperties(Blocks.COBWEB, true)));
     public static final ChippedPaletteRegistry<Block> MUSHROOM_STEM = createRegistry(Blocks.MUSHROOM_STEM, Palettes.MUSHROOM_STEM, RotatedPillarBlock::new);
     public static final ChippedPaletteRegistry<Block> GRAVEL = createRegistry(Blocks.GRAVEL, Palettes.GRAVEL, p -> new ColoredFallingBlock(new ColorRGBA(0xff807c7b), p));
     public static final ChippedPaletteRegistry<Block> HAY_BLOCK = createRegistry(Blocks.HAY_BLOCK, Palettes.HAY_BLOCK, HayBlock::new);
@@ -117,8 +117,8 @@ public class ModBlocks {
     public static final ChippedPaletteRegistry<Block> JACK_O_LANTERN = createRegistry(Blocks.JACK_O_LANTERN, Palettes.CARVED_PUMPKIN, CarvedPumpkinBlock::new);
     public static final ChippedPaletteRegistry<Block> VINE = createRegistry(Blocks.VINE, Palettes.VINE, VineBlock::new);
     public static final ChippedPaletteRegistry<Block> WARPED_WART_BLOCK = createRegistry(Blocks.WARPED_WART_BLOCK, Palettes.WART_BLOCK);
-    public static final ChippedPaletteRegistry<Block> CRIMSON_FUNGUS = createRegistry(Blocks.CRIMSON_FUNGUS, Palettes.MUSHROOM);
-    public static final ChippedPaletteRegistry<Block> WARPED_FUNGUS = createRegistry(Blocks.WARPED_FUNGUS, Palettes.WARPED_FUNGUS);
+    public static final ChippedPaletteRegistry<Block> CRIMSON_FUNGUS = createRegistry(Blocks.CRIMSON_FUNGUS, Palettes.MUSHROOM, b -> new FungusBlock(TreeFeatures.CRIMSON_FUNGUS_PLANTED, Blocks.CRIMSON_NYLIUM, b));
+    public static final ChippedPaletteRegistry<Block> WARPED_FUNGUS = createRegistry(Blocks.WARPED_FUNGUS, Palettes.WARPED_FUNGUS, b -> new FungusBlock(TreeFeatures.WARPED_FUNGUS_PLANTED, Blocks.WARPED_NYLIUM, b));
 
     public static final ChippedPaletteRegistry<Block> ACACIA_PLANKS = createRegistry(Blocks.ACACIA_PLANKS, Palettes.PLANKS);
     public static final ChippedPaletteRegistry<Block> BIRCH_PLANKS = createRegistry(Blocks.BIRCH_PLANKS, Palettes.PLANKS);
@@ -413,7 +413,15 @@ public class ModBlocks {
     }
 
     private static BlockBehaviour.Properties createProperties(Block ref) {
-        return BlockBehaviour.Properties.ofFullCopy(ref).noLootTable();
+        return createProperties(ref, false);
+    }
+
+    private static BlockBehaviour.Properties createProperties(Block ref, boolean hasCustomLootTable) {
+        BlockBehaviour.Properties properties = BlockBehaviour.Properties.ofFullCopy(ref);
+        if(!hasCustomLootTable) {
+            properties = properties.noLootTable();
+        }
+        return properties;
     }
 
     private static Boolean never(BlockState state, BlockGetter blockGetter, BlockPos pos, EntityType<?> entity) {

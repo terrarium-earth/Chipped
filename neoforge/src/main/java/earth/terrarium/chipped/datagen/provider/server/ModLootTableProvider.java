@@ -7,7 +7,9 @@ import net.minecraft.data.PackOutput;
 import net.minecraft.data.loot.BlockLootSubProvider;
 import net.minecraft.data.loot.LootTableProvider;
 import net.minecraft.world.flag.FeatureFlags;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import org.jetbrains.annotations.NotNull;
 
@@ -30,6 +32,14 @@ public class ModLootTableProvider extends LootTableProvider {
         @Override
         protected void generate() {
             ModBlocks.BENCHES.stream().map(RegistryEntry::get).forEach(this::dropSelf);
+            ModBlocks.COBWEB.stream().map(RegistryEntry::get).forEach(cobweb -> {
+                this.add(
+                    cobweb,
+                    arg -> this.createSilkTouchOrShearsDispatchTable(
+                        arg, this.applyExplosionCondition(arg, LootItem.lootTableItem(Items.STRING))
+                    )
+                );
+            });
         }
 
         @Override

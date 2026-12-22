@@ -1,8 +1,18 @@
-// 1.21	2024-06-15T12:25:15.08216	Loot Tables
+// 1.21.1	2026-12-22T14:14:32.809885	Loot Tables
 7d3c5951c31a27dea9ce60688a408f01814dc46c data/chipped/loot_table/blocks/alchemy_bench.json
 348725815b4fdb1649533b203ee89e9a9dc7597f data/chipped/loot_table/blocks/botanist_workbench.json
+80a304af2b128cea5acab86c3e61c42a696f2895 data/chipped/loot_table/blocks/broken_cobweb.json
 22dd3c100e6e857879563c7f972ff04c5843e84a data/chipped/loot_table/blocks/carpenters_table.json
+ad7801ef3d912ff2075222fb71e490b78f6c464e data/chipped/loot_table/blocks/cobweb_arch.json
+2fe939c32c0a8b8781559ca2837253e43815e9ad data/chipped/loot_table/blocks/cobweb_floor.json
+c443a23350028780b2df8b004df0be38955cadc3 data/chipped/loot_table/blocks/dense_cobweb.json
 4f7548122dc75bd53354590a8943bdc5cf09107c data/chipped/loot_table/blocks/glassblower.json
+ac2bb546c00cd7b44309d6b1868d9fa829df79a5 data/chipped/loot_table/blocks/hanging_broken_cobweb.json
+de9bece27687efcccb1b4147be0fdac7df66c16e data/chipped/loot_table/blocks/hanging_cobweb.json
 a0d75ef28da3e5defbb23ff4e1c205bdb1b740a3 data/chipped/loot_table/blocks/loom_table.json
 3b516b39522c81cec363d9ba7c9864e80adcf607 data/chipped/loot_table/blocks/mason_table.json
+620314d2921cf23fe173a32edef1d1fa2e664175 data/chipped/loot_table/blocks/scattered_cobweb.json
+2aecf1a499c89fccc2375140e92bc53b79770944 data/chipped/loot_table/blocks/stretched_cobweb.json
+a54b65d6a212b601c881b0917741280830cedd54 data/chipped/loot_table/blocks/stringy_cobweb.json
+7158debbe14f51dcfa3711c9d6060ff1f9e755f4 data/chipped/loot_table/blocks/thick_cobweb_floor.json
 0f2856578393049b9af8d6e76eab5abae60a7a9b data/chipped/loot_table/blocks/tinkering_table.json

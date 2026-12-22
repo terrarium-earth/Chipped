@@ -6,7 +6,9 @@
   "mixins": [
     "BlockBehaviourMixin",
     "LivingEntityMixin",
-    "NetherWartBlockMixin"
+    "NetherWartBlockMixin",
+    "ShearsItemMixin",
+    "SwordItemMixin"
   ],
   "injectors": {
     "defaultRequire": 1
