@@ -5,7 +5,10 @@
   "minVersion": "0.8.5",
   "mixins": [
     "BlockBehaviourMixin",
-    "NetherWartBlockMixin"
+    "LivingEntityMixin",
+    "NetherWartBlockMixin",
+    "ShearsItemMixin",
+    "SwordItemMixin"
   ],
   "injectors": {
     "defaultRequire": 1

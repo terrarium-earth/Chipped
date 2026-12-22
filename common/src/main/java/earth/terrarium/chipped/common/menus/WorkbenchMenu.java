@@ -100,7 +100,12 @@ public class WorkbenchMenu extends AbstractContainerMenu {
     }
 
     public void craft(ItemStack stack, boolean replaceAll) {
-        if (stack.isEmpty() || getSlot(selectedStackId).getItem() != stack) return;
+        if (stack.isEmpty()) return;
+        ItemStack current = inventory.getItem(selectedStackId);
+        if(!ItemStack.isSameItemSameComponents(current, selectedStack)) {
+            reset();
+            return;
+        }
 
         boolean canCraft = false;
         for (var result : results) {
