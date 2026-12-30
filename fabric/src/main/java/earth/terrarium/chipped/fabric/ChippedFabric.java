@@ -6,11 +6,12 @@ import earth.terrarium.chipped.common.registry.ModBlocks;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.entity.BlockEntityTypes;
 
 public class ChippedFabric implements ModInitializer {
     @Override
     public void onInitialize() {
         Chipped.init();
-        ModBlocks.BARREL.stream().map(RegistryEntry::get).forEach(((FabricBlockEntityType) BlockEntityType.BARREL)::addValidBlock);
+        ModBlocks.BARREL.stream().map(RegistryEntry::get).forEach(((FabricBlockEntityType) BlockEntityTypes.BARREL)::addValidBlock);
     }
 }

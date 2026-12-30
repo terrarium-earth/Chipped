@@ -14,7 +14,7 @@ public class ClientNetwork {
     private static final List<ChippedRecipe> RECIPES = new ArrayList<>();
 
     public static void handleWorkbenchItems(ClientboundSetWorkbenchItemsPacket packet) {
-        if (Minecraft.getInstance().screen instanceof WorkbenchScreen screen) {
+        if (Minecraft.getInstance().gui.screen() instanceof WorkbenchScreen screen) {
             if (packet.reset()) screen.getMenu().reset();
             screen.setResults(packet.items());
         }

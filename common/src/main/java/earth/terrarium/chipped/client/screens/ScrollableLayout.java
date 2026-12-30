@@ -46,6 +46,12 @@ public class ScrollableLayout implements Layout {
     }
 
     @Override
+    public void removeChildren() {
+        this.container.children.clear();
+        this.content.removeChildren();
+    }
+
+    @Override
     public void visitChildren(Consumer<LayoutElement> visitor) {
         visitor.accept(this.container);
     }
@@ -99,11 +105,11 @@ public class ScrollableLayout implements Layout {
         }
 
         @Override
-        protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+        protected void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
             graphics.enableScissor(this.getX(), this.getY(), this.getX() + this.width, this.getY() + this.height);
 
             for (AbstractWidget child : this.children) {
-                child.extractRenderState(graphics, mouseX, mouseY, partialTicks);
+                child.extractRenderState(graphics);
             }
 
             graphics.disableScissor();

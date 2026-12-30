@@ -6,8 +6,8 @@ import earth.terrarium.chipped.common.registry.ModRecipeSerializers;
 import earth.terrarium.chipped.common.registry.ModRecipeTypes;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderSet;
-import net.minecraft.core.RegistryCodecs;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.core.registries.codec.RegistryCodecs;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
@@ -25,7 +25,7 @@ public record ChippedRecipe(List<HolderSet<Item>> entries) implements Recipe<Sin
 
     public static final MapCodec<ChippedRecipe> CODEC = RecordCodecBuilder.mapCodec(
         instance -> instance.group(
-            RegistryCodecs.homogeneousList(Registries.ITEM).listOf().fieldOf("entries").forGetter(ChippedRecipe::entries)
+            RegistryCodecs.holderSet(Registries.ITEM).listOf().fieldOf("entries").forGetter(ChippedRecipe::entries)
         ).apply(instance, ChippedRecipe::new));
 
     public static final StreamCodec<RegistryFriendlyByteBuf, ChippedRecipe> NETWORK_CODEC = ByteBufCodecs.holderSet(Registries.ITEM)

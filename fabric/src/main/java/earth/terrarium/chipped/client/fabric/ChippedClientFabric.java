@@ -8,15 +8,17 @@ import earth.terrarium.chipped.common.registry.ModMenuTypes;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.PictureInPictureRendererRegistry;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
 import net.minecraft.client.gui.screens.MenuScreens;
-import net.minecraft.client.renderer.item.ItemModels;
+import net.minecraft.core.Registry;
+import net.minecraft.core.WritableRegistry;
 
 public class ChippedClientFabric implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
-        ItemModels.ID_MAPPER.put(ChippedItemModel.ID, ChippedItemModel.Unbaked.CODEC);
-        MenuScreens.register(ModMenuTypes.WORKBENCH.get(), WorkbenchScreen::new);
-        PictureInPictureRendererRegistry.register(ctx -> new FakeLevelPreviewRenderer(ctx.bufferSource()));
+        Registry.register(BuiltInClientRegistries.ITEM_MODEL_TYPE, ChippedItemModel.ID, ChippedItemModel.Unbaked.CODEC);
+        MenuScreens.register((WritableRegistry<MenuScreens.ScreenConstructor<?, ?>>) BuiltInClientRegistries.MENU_SCREEN, ModMenuTypes.WORKBENCH.get(), WorkbenchScreen::new);
+        PictureInPictureRendererRegistry.register(_ -> new FakeLevelPreviewRenderer());
         ClientPlayConnectionEvents.DISCONNECT.register((_, _) -> ClientNetwork.handleServerLeave());
     }
 }

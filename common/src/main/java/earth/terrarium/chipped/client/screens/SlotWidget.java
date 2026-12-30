@@ -7,7 +7,7 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
@@ -29,21 +29,23 @@ public class SlotWidget extends AbstractWidget {
     }
 
     @Override
-    protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-        var isHovered = isMouseOver(mouseX, mouseY);
+    protected void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
+        int mouseX = graphics.mouseX();
+        int mouseY = graphics.mouseY();
+        var hovered = isMouseOver(mouseX, mouseY);
 
-        if (isHovered) {
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, SLOT_HIGHLIGHT_BACK_SPRITE, getX() - 3, getY() - 3, 24, 24);
+        if (hovered) {
+            graphics.blitSprite(GuiPipeline.TEXTURED, SLOT_HIGHLIGHT_BACK_SPRITE, getX() - 3, getY() - 3, 24, 24);
         }
 
-        graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, getX(), getY(), 0, 0, 18, 18, 18, 18);
+        graphics.blit(GuiPipeline.TEXTURED, TEXTURE, getX(), getY(), 0, 0, 18, 18, 18, 18);
         graphics.item(this.stack, getX() + 1, getY() + 1);
 
-        if (isHovered) {
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, SLOT_HIGHLIGHT_FRONT_SPRITE, getX() - 3, getY() - 3, 24, 24);
+        if (hovered) {
+            graphics.blitSprite(GuiPipeline.TEXTURED, SLOT_HIGHLIGHT_FRONT_SPRITE, getX() - 3, getY() - 3, 24, 24);
         }
 
-        if (isHoveredOrFocused() && !this.stack.isEmpty()) {
+        if ((isHovered() || isFocused()) && !this.stack.isEmpty()) {
             graphics.setTooltipForNextFrame(Minecraft.getInstance().font, this.stack, mouseX, mouseY);
         }
     }

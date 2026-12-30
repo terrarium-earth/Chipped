@@ -10,6 +10,7 @@ import earth.terrarium.chipped.common.palette.IdType;
 import earth.terrarium.chipped.common.palette.Palette;
 import earth.terrarium.chipped.common.registry.ModBlocks;
 import earth.terrarium.chipped.common.registry.ModItems;
+import net.minecraft.util.CommonColors;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.particles.SimpleParticleType;
@@ -76,8 +77,18 @@ public class BlockRegistries {
     }
 
     public static ChippedPaletteRegistry createDyedRegistry(Block ref, Palette palette, BiFunction<DyeColor, BlockBehaviour.Properties, Block> blockType, Supplier<Item.Properties> itemProperties) {
-        var color = ref instanceof BeaconBeamBlock colorable ? colorable.getColor() : DyeColor.WHITE;
+        var color = dyeColorOf(ref);
         return createRegistry(ref, palette, properties -> blockType.apply(color, properties), BlockItem::new, itemProperties);
+    }
+
+    // Beacon beam blocks report an ARGB tint, so look up which dye it belongs to.
+    private static DyeColor dyeColorOf(Block block) {
+        if (block instanceof BeaconBeamBlock beam) {
+            for (var color : DyeColor.values()) {
+                if (CommonColors.TEXTURE_TINT_COLORS.pick(color) == beam.getColor()) return color;
+            }
+        }
+        return DyeColor.WHITE;
     }
 
     public static Pair<ChippedPaletteRegistry, ChippedPaletteRegistry> createTorchRegistry(Block ref1, Block ref2, Palette palette, BiFunction<SimpleParticleType, BlockBehaviour.Properties, Block> blockType1, BiFunction<SimpleParticleType, BlockBehaviour.Properties, Block> blockType2) {

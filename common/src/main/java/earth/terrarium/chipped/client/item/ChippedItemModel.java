@@ -10,6 +10,7 @@ import net.minecraft.client.renderer.item.ItemModelResolver;
 import net.minecraft.client.renderer.item.ItemStackRenderState;
 import net.minecraft.client.resources.model.cuboid.ItemTransforms;
 import net.minecraft.client.resources.model.geometry.BakedQuad;
+import net.minecraft.client.resources.model.geometry.ItemQuads;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.RandomSource;
@@ -63,10 +64,12 @@ public record ChippedItemModel(ItemTransforms transforms) implements ItemModel {
                 layer.setParticleMaterial(part.particleMaterial());
                 layer.setItemTransform(this.transforms.getTransform(displayContext));
 
-                layer.prepareQuadList().addAll(part.getQuads(null));
+                // 26.3: layers take an immutable ItemQuads (split into solid/translucent) instead of a mutable list.
+                var quads = new ArrayList<BakedQuad>(part.getQuads(null));
                 for (var direction : DIRECTIONS) {
-                    layer.prepareQuadList().addAll(part.getQuads(direction));
+                    quads.addAll(part.getQuads(direction));
                 }
+                layer.setQuads(ItemQuads.split(quads));
             }
         }
     }

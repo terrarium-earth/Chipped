@@ -130,7 +130,7 @@ public class WorkbenchMenu extends AbstractContainerMenu {
 
     private static class InventorySlot extends Slot {
         public InventorySlot(Container container, int slot, int x, int y) {
-            super(container, slot, x, y);
+            super(container, slot, x, y, Inventory.isHotbarSlot(slot) ? Section.HOTBAR : Section.INVENTORY);
         }
 
         @Override

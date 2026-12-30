@@ -38,7 +38,7 @@ public class RenderWindowWidget extends AbstractWidget {
     }
 
     @Override
-    protected void extractWidgetRenderState(@NonNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+    protected void extractWidgetRenderState(@NonNull GuiGraphicsExtractor graphics) {
         Mode mode = this.mode.get();
         BlockState state = this.state.get();
         if (state == null) return;

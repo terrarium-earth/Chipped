@@ -4,7 +4,7 @@ import com.mojang.blaze3d.platform.Lighting;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.render.pip.PictureInPictureRenderer;
-import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.util.LightCoordsUtil;
 import org.jspecify.annotations.NullMarked;
@@ -14,10 +14,6 @@ import org.jspecify.annotations.Nullable;
 public class FakeLevelPreviewRenderer extends PictureInPictureRenderer<FakeLevelPreviewState> {
 
     private @Nullable FakeLevelPreviewState lastState;
-
-    public FakeLevelPreviewRenderer(MultiBufferSource.BufferSource source) {
-        super(source);
-    }
 
     @Override
     public Class<FakeLevelPreviewState> getRenderStateClass() {
@@ -35,14 +31,11 @@ public class FakeLevelPreviewRenderer extends PictureInPictureRenderer<FakeLevel
     }
 
     @Override
-    protected void renderToTexture(FakeLevelPreviewState state, PoseStack stack) {
+    protected void renderToTexture(FakeLevelPreviewState state, PoseStack stack, SubmitNodeCollector collector) {
         this.lastState = state;
 
-        var renderer = Minecraft.getInstance().gameRenderer;
-        var dispatcher = renderer.getFeatureRenderDispatcher();
-        var storage = dispatcher.getSubmitNodeStorage();
-
-        renderer.getLighting().setupFor(Lighting.Entry.ITEMS_3D);
+        // 26.3: the renderer gets its own collector and dispatches the features itself after this returns.
+        Minecraft.getInstance().gameRenderer.lighting().setupFor(Lighting.Entry.ITEMS_3D);
 
         stack.pushPose();
         stack.mulPose(state.transform());
@@ -50,13 +43,11 @@ public class FakeLevelPreviewRenderer extends PictureInPictureRenderer<FakeLevel
         state.forEachBlock((pos, model) -> {
             stack.pushPose();
             stack.translate(pos.getX(), pos.getY(), pos.getZ());
-            model.submit(stack, storage, LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, 0);
+            model.submit(stack, collector, LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, 0);
             stack.popPose();
         });
 
         stack.popPose();
-
-        dispatcher.renderAllFeatures();
     }
 
     @Override

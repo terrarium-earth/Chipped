@@ -1,135 +1,59 @@
-import earth.terrarium.cloche.api.metadata.CommonMetadata
-import groovy.json.StringEscapeUtils
-
+// Fabric-only build for Minecraft 26.4.1. Sources stay in the common/ and fabric/ folders.
 plugins {
     java
-    `maven-publish`
-    id("com.teamresourceful.resourcefulgradle") version "0.0.+"
-    id("earth.terrarium.cloche") version "0.18.14"
+    id("net.fabricmc.fabric-loom") version "1.20.2"
 }
 
 base {
-    archivesName.set("chipped-26.1.2")
+    archivesName.set("chipped-fabric-${property("minecraft_version")}")
 }
 
 repositories {
-    mavenCentral()
-
-    cloche {
-        main()
-        mavenNeoforged()
-        mavenNeoforgedMeta()
-        mavenFabric()
-    }
-
-    maven(url = "https://maven.teamresourceful.com/repository/maven-public/")
-    maven(url = "https://maven.firstdarkdev.xyz/snapshots")
-    maven(url = "https://maven.shedaniel.me")
-
-    maven {
-        url = uri("https://www.cursemaven.com")
-        content {
-            includeGroup("curse.maven")
-        }
-    }
-
+    maven("https://maven.teamresourceful.com/repository/maven-public/")
+    maven("https://maven.blamejared.com/")
     exclusiveContent {
-        forRepository {
-            maven {
-                name = "Modrinth"
-                url = uri("https://api.modrinth.com/maven")
-            }
-        }
-        filter {
-            includeGroup("maven.modrinth")
-        }
+        forRepository { maven("https://api.modrinth.com/maven") }
+        filter { includeGroup("maven.modrinth") }
     }
 }
 
-cloche {
-    val emiVersion = "0.5.0"
-    minecraftVersion = "26.1.2"
+sourceSets.main {
+    java.setSrcDirs(listOf("common/src/main/java", "fabric/src/main/java"))
+    resources.setSrcDirs(listOf("common/src/main/resources", "common/src/main/generated/resources"))
+}
 
-    metadata {
-        modId = "chipped"
-        name = "Chipped"
-        description = "A new friend for every block!"
-        author("CodexAdrian", "adrian@terrarium.earth")
-        author("ThatGravyBoat", "sophie@terrarium.earth")
+dependencies {
+    minecraft("com.mojang:minecraft:${property("minecraft_version")}")
+    implementation("net.fabricmc:fabric-loader:${property("loader_version")}")
+    implementation("net.fabricmc.fabric-api:fabric-api:${property("fabric_api_version")}")
 
-        contributor("Facu")
-        contributor("King")
-        contributor("Shrimp")
-        contributor("Jooosh")
+    implementation("maven.modrinth:resourceful-lib:${property("resourceful_lib_version")}")
+    implementation("maven.modrinth:athena-ctm:${property("athena_version")}")
 
-        require("athena", "4.7.3")
-        require("resourcefullib", "4.0.0")
-        require("resourcefulconfig", "4.0.0")
-    }
+    compileOnly("mezz.jei:jei-${property("minecraft_version")}-fabric-api:${property("jei_version")}")
+    runtimeOnly("mezz.jei:jei-${property("minecraft_version")}-fabric:${property("jei_version")}")
 
-    common {
-        mixins.from("src/main/chipped.mixins.json")
-        accessWideners.from("src/main/chipped.accesswidener")
-    }
+    compileOnly("com.teamresourceful:resourceful-service-plugin:${property("service_plugin_version")}")
+    annotationProcessor("com.teamresourceful:resourceful-service-plugin:${property("service_plugin_version")}")
+}
 
-    neoforge {
-        loaderVersion = "26.1.2.76"
+java {
+    toolchain.languageVersion.set(JavaLanguageVersion.of(25))
+}
 
-        data()
+tasks.withType<JavaCompile>().configureEach {
+    options.release.set(25)
+    options.encoding = "UTF-8"
+    options.compilerArgs.add("-Xplugin:ServicePlugin --service-plugin-platform=fabric")
+}
 
-        dependencies {
-            legacyClasspath("com.teamresourceful:yabn:1.0.3")
-            legacyClasspath("com.teamresourceful:bytecodecs:1.0.2")
-        }
-    }
+tasks.processResources {
+    val modVersion = project.version.toString()
+    inputs.property("version", modVersion)
+    exclude(".cache", "META-INF/neoforge.mods.toml")
+    filesMatching("fabric.mod.json") { expand("version" to modVersion) }
+}
 
-    fabric {
-        loaderVersion = "0.19.3"
-        includedClient()
-
-        metadata {
-
-            entrypoint("main", "earth.terrarium.chipped.Chipped::init")
-
-            dependency {
-                modId = "fabric-api"
-                type = CommonMetadata.Dependency.Type.Required
-            }
-        }
-
-        dependencies {
-            fabricApi("0.151.0")
-        }
-    }
-
-    targets.all {
-        datagenDirectory = file("src/main/generated/resources")
-        dependencies {
-            modApi(
-                module(
-                    group = "com.teamresourceful.resourcefullib",
-                    name = "resourcefullib-$loaderName-26.1",
-                    version = "4.0.1"
-                )
-            )
-            modApi(
-                module(
-                    group = "com.teamresourceful.resourcefulconfig",
-                    name = "resourcefulconfig-$loaderName-26.1",
-                    version = "4.0.1"
-                )
-            )
-            modLocalRuntime(
-                module(
-                    group = "earth.terrarium.athena",
-                    name = "athena-$loaderName-26.1",
-                    version = "4.7.3"
-                )
-            )
-        }
-
-        runs {
-            client()
-        }
-    }
+tasks.jar {
+    from("LICENSE")
 }

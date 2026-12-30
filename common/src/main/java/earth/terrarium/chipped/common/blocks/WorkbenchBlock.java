@@ -1,6 +1,5 @@
 package earth.terrarium.chipped.common.blocks;
 
-import com.mojang.serialization.MapCodec;
 import com.teamresourceful.resourcefullib.common.menu.MenuContentHelper;
 import earth.terrarium.chipped.common.menus.WorkbenchMenuProvider;
 import net.minecraft.core.BlockPos;
@@ -24,8 +23,6 @@ import org.jetbrains.annotations.Nullable;
 import java.util.Locale;
 
 public class WorkbenchBlock extends HorizontalDirectionalBlock {
-    public static final MapCodec<WorkbenchBlock> CODEC = simpleCodec(WorkbenchBlock::new);
-
     public static final EnumProperty<WorkbenchModelType> MODEL_TYPE = EnumProperty.create("model", WorkbenchModelType.class);
 
     public WorkbenchBlock(Properties properties) {
@@ -99,11 +96,6 @@ public class WorkbenchBlock extends HorizontalDirectionalBlock {
     @Override
     public boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
         return level.getBlockState(pos.relative(state.getValue(FACING).getClockWise())).canBeReplaced();
-    }
-
-    @Override
-    protected MapCodec<? extends HorizontalDirectionalBlock> codec() {
-        return CODEC;
     }
 
     public enum WorkbenchModelType implements StringRepresentable {

@@ -29,9 +29,6 @@
         "client": [
             "earth.terrarium.chipped.client.fabric.ChippedClientFabric"
         ],
-        "rei_client": [
-            "earth.terrarium.chipped.common.compat.rei.ChippedReiPlugin"
-        ],
         "jei_mod_plugin": [
             "earth.terrarium.chipped.common.compat.jei.ChippedJeiPlugin"
         ]
@@ -40,9 +37,11 @@
         "chipped-common.mixins.json"
     ],
     "depends": {
-        "fabric-api": "*",
-        "minecraft": ">=1.21",
-        "resourcefullib": ">=3.0.0",
-        "athena": ">=4.0.0"
+        "fabricloader": ">=0.20.1",
+        "fabric-api": ">=0.170.1",
+        "minecraft": "~26.4.1",
+        "java": ">=25",
+        "resourcefullib": ">=7.1.0",
+        "athena": ">=4.9.0"
     }
 }
